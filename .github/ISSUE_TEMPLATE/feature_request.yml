@@ -1,3 +1,5 @@
+# credential-lockbox-muse has its own issue templates, with a copy of this form whose
+# Area options are the app's: carry a change to the rest of the form over to it.
 name: Feature request
 description: A new capability, or a change to how something works
 labels: ["enhancement"]

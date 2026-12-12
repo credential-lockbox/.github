@@ -1,3 +1,6 @@
+# The default bug form, for repositories without their own templates. Since 2026-12-12,
+# credential-lockbox-muse (an app bug form) and credential-lockbox.github.io (a website
+# form) have their own, so this one applies to credential-lockbox and .github.
 name: Bug report
 description: Something doesn't work the way the docs say
 labels: ["bug"]
