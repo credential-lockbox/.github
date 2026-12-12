@@ -1,3 +1,5 @@
+# Copied as is in credential-lockbox-muse and credential-lockbox.github.io, which have
+# their own issue templates (so none of these apply there): change the copies too.
 blank_issues_enabled: false
 contact_links:
   - name: Report a security problem (privately)

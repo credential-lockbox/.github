@@ -1,3 +1,5 @@
+# Copied as is in credential-lockbox-muse and credential-lockbox.github.io, which have
+# their own issue templates (so none of these apply there): change the copies too.
 name: Security contact request
 description: "Not for reporting: use the repository's Security and quality tab, Report a vulnerability. Only if you can't: asks for a private channel, with no details here"
 title: "Security contact request"
