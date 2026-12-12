@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for reporting. **An exploitable security flaw never goes here:** report it privately instead (SECURITY.md).
-        Never paste a credential, a private key or a real blob. Use the project's published test keys to reproduce.
+        Never paste a credential, a private key or a real blob. Use the project's published test keys to reproduce. No recipient, fingerprint or store account is needed either.
   - type: input
     id: version
     attributes:
@@ -41,11 +41,39 @@ body:
         - Other (describe below)
     validations:
       required: true
+  - type: dropdown
+    id: key-type
+    attributes:
+      label: Key type
+      description: The agent's key, as the recipient line starts.
+      options:
+        - Post-quantum (age1pq1…, 1,959 characters)
+        - Classic (age1…, 62 characters)
+        - Don't know
+        - Not relevant
+    validations:
+      required: false
+  - type: dropdown
+    id: store
+    attributes:
+      label: Lockbox Store
+      description: Where the agent keeps the blobs, if it matters here.
+      options:
+        - Dropbox
+        - Google Drive
+        - Notion
+        - Upstash
+        - S3 front end
+        - Another custom connection
+        - Not set up yet, or not relevant
+    validations:
+      required: false
   - type: textarea
     id: tools
     attributes:
-      label: Tool versions
-      description: The tools the project uses, as their own `--version` prints them (for example `bash --version | head -1`, `python3 --version`, `age --version`; on Windows, `$PSVersionTable.PSVersion`). A project's setup check, where it has one, prints these and no secret.
+      label: Diagnostics, or tool versions
+      description: |
+        Where your script has it, paste its diagnostic block (`./handoff.sh --diagnostics`, or `.\handoff.ps1 -Diagnostics` on Windows): it holds no recipient or fingerprint, shows your home folder as `~` and your user name in a path as `<user>`, and you see every character before you send it. A path outside your home folder stays as it is: read the block, and take out anything you'd rather not post. Otherwise paste the setup check's output (`./handoff.sh --check-setup`, `.\handoff.ps1 -CheckSetup`) with your user name taken out of any path, or the tools' own versions (`bash --version | head -1`, `python3 --version`, `age --version`; on Windows, `$PSVersionTable.PSVersion`).
       render: shell
     validations:
       required: true
